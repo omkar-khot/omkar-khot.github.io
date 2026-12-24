@@ -10,7 +10,13 @@
 <meta property="og:title" content="Omkar Khot, Senior DevOps Engineer">
 <meta property="og:description" content="Delivery that fails small and fails early. CI/CD, safer rollouts and mentoring.">
 <meta property="og:url" content="https://omkar-khot.github.io/">
+<meta property="og:image" content="https://omkar-khot.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Delivery that fails small and fails early. Omkar Khot, Senior DevOps Engineer in Pune.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f6f9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Omkar Khot","jobTitle":"Senior DevOps Engineer","worksFor":{"@type":"Organization","name":"Josh Software"},"address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"url":"https://omkar-khot.github.io/","sameAs":["https://www.linkedin.com/in/okhot98","https://github.com/omkar-khot"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f1b2d'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%233ecfa8'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23f2645c'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%23566d88'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23566d88'/%3E%3C/svg%3E">
 <!-- One file, no trackers, nothing loaded from other sites. Typeface: Overpass, SIL Open Font License 1.1. -->
 <style>
@@ -108,6 +114,8 @@ a:hover{text-decoration-thickness:.16em}
 .path li:first-child{border-top:0;padding-top:0}
 .path b{color:var(--ink);font-weight:750;font-variant-numeric:tabular-nums}
 
+.steps li{grid-template-columns:7rem minmax(0,1fr)}
+
 .say-hi p{font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.5;max-width:40ch}
 .say-hi .go{display:inline-block;margin-top:1.4rem;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border-radius:3px;padding:.95rem 1.35rem .8rem}
 .say-hi .go:hover{background:#24374f}
@@ -124,6 +132,7 @@ footer b{color:var(--ink)}
   .pair{grid-template-columns:1fr}
 }
 @media (max-width:34rem){
+  .top ul{gap:.25rem .8rem;font-size:1rem}
   .versions{grid-template-columns:1fr;gap:2.25rem}
   .version{grid-row:auto;grid-template-rows:auto;grid-template-columns:7.25rem minmax(0,1fr);column-gap:1.15rem}
   .versions h3{grid-column:2}
@@ -146,6 +155,7 @@ footer b{color:var(--ink)}
   <nav aria-label="Page">
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#mentoring">Mentoring</a></li>
       <li><a href="#code">Code</a></li>
       <li><a href="#writing">Writing</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -256,26 +266,6 @@ footer b{color:var(--ink)}
           </dl>
         </article>
 
-        <article class="case">
-          <h3>Manual infrastructure, moved to code</h3>
-          <p class="where">Infosys, 2023 to 2024</p>
-          <dl>
-            <dt>Problem</dt>
-            <dd>Infrastructure was managed by hand.</dd>
-            <dt>What I did</dt>
-            <dd>
-              <ul>
-                <li>Terraform with reusable modules, and HashiCorp Vault alongside it.</li>
-                <li>Jenkins pipelines and shell automation around it, with Splunk for logs.</li>
-              </ul>
-            </dd>
-            <dt>Result</dt>
-            <dd class="result">Infrastructure changes moved from manual steps to code.</dd>
-            <dt>Tools</dt>
-            <dd class="tools">Terraform, HashiCorp Vault, Jenkins, Splunk</dd>
-          </dl>
-        </article>
-
         <div class="pair">
           <div>
             <h3>Security and automation</h3>
@@ -298,11 +288,37 @@ footer b{color:var(--ink)}
       </div>
     </section>
 
+    <section class="sec" id="how">
+      <h2>How I work</h2>
+      <div>
+        <ol class="path steps">
+          <li><b>Understand</b><span>What exists today, what stakeholders need, and what must not break.</span></li>
+          <li><b>Compare</b><span>The options, on safety, cost, reliability and how easy they are to maintain.</span></li>
+          <li><b>Agree</b><span>I walk managers and stakeholders through the plan and get approval before I build.</span></li>
+          <li><b>Start small</b><span>A pilot or the lowest environment first, then up to production.</span></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="sec" id="mentoring">
       <h2>Mentoring</h2>
       <div>
         <p>Teach juniors the why, not just the how. I sit with people, walk them through it and clear their doubts.</p>
-        <p class="after">I trained 4 junior engineers on version control, Ansible, CI/CD and shift-left practices. I now mentor 8 people on my current engagement.</p>
+        <div class="after">
+          <article class="repo">
+            <h3>Automate what you repeat</h3>
+            <p>Pipelines, infrastructure, server setup. One example is monitoring. Adding a server used to mean typing in its details and creating a job by hand. Now servers carry tags, and monitoring finds them on its own.</p>
+          </article>
+          <article class="repo">
+            <h3>Never hardcode access</h3>
+            <p>An IAM role gives a service only the access it needs. There is no long-lived key to copy, leak or rotate.</p>
+          </article>
+          <article class="repo">
+            <h3>Protect the database</h3>
+            <p>A separate login for each app, only the access it needs, encrypted connections and small connection pools. Passwords never go in code or Git.</p>
+          </article>
+        </div>
+        <p class="after">I supported 2 junior engineers at Infosys. At Josh Software I trained 4 more on version control, Ansible, CI/CD and shift-left practices, and they now work on other projects. Today I mentor 8 people on my current engagement.</p>
       </div>
     </section>
 
@@ -349,7 +365,7 @@ footer b{color:var(--ink)}
         <ol class="path">
           <li><b>2021</b><span>Joined Infosys. Trained in Spring Boot and AWS, then built microservices and Azure DevOps pipelines on my first project.</span></li>
           <li><b>2022</b><span>Moved to DevOps only. Pipelines from Tekton to Jenkins, and an application from RHEL to OpenShift.</span></li>
-          <li><b>2023</b><span>Moved manual infrastructure to Terraform.</span></li>
+          <li><b>2023</b><span>Moved manually managed infrastructure to Terraform, with reusable modules and HashiCorp Vault alongside it.</span></li>
           <li><b>2025</b><span>Promoted to Technology Analyst.</span></li>
           <li><b>2026</b><span>Joined Josh Software as a Senior DevOps Engineer.</span></li>
         </ol>
@@ -369,7 +385,7 @@ footer b{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span><b>Omkar Khot</b>, Senior DevOps Engineer, Pune</span>
-    <span>Footings first.</span>
+    <span>Own the outcome.</span>
   </div>
 </footer>
 
